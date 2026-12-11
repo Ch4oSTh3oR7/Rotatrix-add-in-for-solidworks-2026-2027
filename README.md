@@ -22,7 +22,7 @@ Optional explicit API folder: INSTALL-ADMIN.cmd -ApiPath "X:\Programs\SOLIDWORKS
 If Windows blocks a downloaded script on a personal PC, review the source and
 unblock the ZIP in Properties before extracting.
 
-## Non-Admin PC (experimental, no admin)
+## Non-Admin PC (experimental, guest/company PC accounts)
 The normal SOLIDWORKS discovery entry requires HKLM;
 the per-user script cannot guarantee loading on an unprovisioned machine.
 - Build on your home PC (with admin) using INSTALL-ADMIN.cmd. Copy the complete extracted
