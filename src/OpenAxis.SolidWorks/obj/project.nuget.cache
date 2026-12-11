@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "C4jrAmc1mvc=",
+  "success": true,
+  "projectFilePath": "E:\\Rotatrix For SolidWorks\\OpenAxis-SolidWorks-0.3.0\\src\\OpenAxis.SolidWorks\\OpenAxis.SolidWorks.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\metiv\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\metiv\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

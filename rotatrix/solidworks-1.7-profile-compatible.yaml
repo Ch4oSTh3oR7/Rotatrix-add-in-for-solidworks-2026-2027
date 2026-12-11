@@ -1,0 +1,170 @@
+# Full configuration YAML; import using the working config importer.
+axis_maps:
+  solidworks_orbit:
+    wx:
+      output: rx
+      osd: obj rx
+      gain: 1.0
+    wy:
+      output: -rz
+      osd: obj -rz
+      gain: 1.0
+    wz:
+      output: ry
+      osd: obj ry
+      gain: 1.0
+    gain: 1.0
+    axis_dominance: 'off'
+  solidworks_pan:
+    wx:
+      output: -ty
+      osd: obj -ty
+      gain: 1.0
+    wy:
+      output: tx
+      osd: obj tx
+      gain: 1.0
+    wz:
+      output: -tz
+      osd: obj -tz
+      gain: 1.0
+    gain: 1.0
+    axis_dominance: 'off'
+  solidworks_assembly_orbit:
+    wx:
+      output: rx
+      osd: obj rx
+      gain: 1.0
+    wy:
+      output: -rz
+      osd: obj -rz
+      gain: 1.0
+    wz:
+      output: ry
+      osd: obj ry
+      gain: 1.0
+    gain: 1.0
+    axis_dominance: 'off'
+profiles:
+  solidworks_drawing:
+    description: 'SOLIDWORKS: pan and twist zoom; hold BTN 2 to move a selected view/note.'
+    triggers:
+    - '{app:SLDWORKS app:SOLIDWORKS} tag:app.solidworks tag:doc.drawing'
+    ball_mode: rotatrix
+    axis_map: solidworks_pan
+    behavior: momentary
+    bindings:
+    - name: Move selected / pan
+      triggers:
+      - btn:2
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      axis_map: solidworks_pan
+      openaxis_btn: 3
+      label:
+        text: Move / Pan
+        mode: replace
+    - name: Escape
+      triggers:
+      - btn:1
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      send_keys:
+      - escape
+    cycle_off: true
+    camera_mode: orbit
+    navigation_target: camera
+  solidworks_assembly:
+    description: 'SOLIDWORKS: orbit; hold BTN 2 for pan and twist zoom; BTN 3 resets
+      pivot, BTN 4 focuses face.'
+    triggers:
+    - '{app:SLDWORKS app:SOLIDWORKS} tag:app.solidworks tag:doc.assembly'
+    ball_mode: rotatrix
+    axis_map: solidworks_assembly_orbit
+    behavior: momentary
+    bindings:
+    - name: Pan and zoom
+      triggers:
+      - btn:2
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      axis_map: solidworks_pan
+      label:
+        text: Pan / Zoom
+        mode: replace
+    - name: Escape
+      triggers:
+      - btn:1
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      send_keys:
+      - escape
+    - name: Reset model pivot
+      triggers:
+      - btn:3
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      openaxis_btn: 1
+    - name: Focus face pivot
+      triggers:
+      - btn:4
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      openaxis_btn: 2
+    cycle_off: true
+    camera_mode: orbit
+    navigation_target: camera
+  solidworks:
+    description: 'SOLIDWORKS: orbit; hold BTN 2 for pan and twist zoom; BTN 3 resets
+      pivot, BTN 4 focuses face.'
+    triggers:
+    - '{app:SLDWORKS app:SOLIDWORKS} tag:app.solidworks tag:doc.part'
+    ball_mode: rotatrix
+    axis_map: solidworks_orbit
+    behavior: momentary
+    bindings:
+    - name: Pan and zoom
+      triggers:
+      - btn:2
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      axis_map: solidworks_pan
+      label:
+        text: Pan / Zoom
+        mode: replace
+    - name: Escape
+      triggers:
+      - btn:1
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      send_keys:
+      - escape
+    - name: Reset model pivot
+      triggers:
+      - btn:3
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      openaxis_btn: 1
+    - name: Focus face pivot
+      triggers:
+      - btn:4
+      behavior: momentary
+      bindings: []
+      cycle_off: true
+      openaxis_btn: 2
+    cycle_off: true
+    camera_mode: orbit
+    navigation_target: camera
+profile_enabled:
+  solidworks_drawing: true
+  solidworks_assembly: true
+  solidworks: true

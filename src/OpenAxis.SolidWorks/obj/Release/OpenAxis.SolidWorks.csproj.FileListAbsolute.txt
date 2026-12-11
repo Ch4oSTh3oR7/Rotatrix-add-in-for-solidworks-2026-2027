@@ -1,0 +1,9 @@
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\bin\Release\OpenAxis.SolidWorks.dll
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\bin\Release\OpenAxis.SolidWorks.pdb
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.csproj.AssemblyReference.cache
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.GeneratedMSBuildEditorConfig.editorconfig
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.AssemblyInfoInputs.cache
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.AssemblyInfo.cs
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.csproj.CoreCompileInputs.cache
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.dll
+E:\Rotatrix For SolidWorks\OpenAxis-SolidWorks-0.3.0\src\OpenAxis.SolidWorks\obj\Release\OpenAxis.SolidWorks.pdb

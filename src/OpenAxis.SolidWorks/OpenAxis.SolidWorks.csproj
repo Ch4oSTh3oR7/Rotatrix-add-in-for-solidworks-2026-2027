@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    OpenAxis add-in for SOLIDWORKS.
+
+    Targets .NET Framework 4.8 (the runtime SOLIDWORKS hosts add-ins in). You can build
+    this with the modern `dotnet` SDK without Visual Studio thanks to the
+    Microsoft.NETFramework.ReferenceAssemblies package below.
+
+    The SOLIDWORKS interop assemblies are NOT redistributable, so they are referenced
+    from a local SOLIDWORKS installation. If SOLIDWORKS is installed in a non-default
+    location, override the path:
+
+        dotnet build -c Release -p:SolidWorksApiPath="D:\Apps\SOLIDWORKS Corp\SOLIDWORKS\api\redist"
+
+    You must build on a machine that has SOLIDWORKS installed. See README.md.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>OpenAxis.SolidWorks</AssemblyName>
+    <RootNamespace>OpenAxis.SolidWorks</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- Assembly is not COM-visible by default; only the add-in class opts in. -->
+    <ComVisible>false</ComVisible>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Company>OpenAxis</Company>
+    <Product>OpenAxis for SOLIDWORKS</Product>
+    <!-- Single source of truth for the version: the plain-text version.txt at the repo root.
+         A GitHub Action bumps that one line; nothing here needs to change. The value flows into
+         AssemblyVersion / FileVersion / InformationalVersion, which the add-in surfaces in its UI. -->
+    <VersionFile>$(MSBuildThisFileDirectory)..\..\version.txt</VersionFile>
+    <Version>$([System.IO.File]::ReadAllText('$(VersionFile)').Trim())</Version>
+    <Description>Rotatrix / OpenAxis spatial-input camera navigation add-in for SOLIDWORKS.</Description>
+
+    <!-- SOLIDWORKS API interop location. Override with -p:SolidWorksApiPath=... Otherwise we probe
+         the common install layouts (3DEXPERIENCE R2026x first, then the classic SOLIDWORKS Corp path). -->
+    <SolidWorksApiPath Condition="'$(SolidWorksApiPath)' == '' And Exists('C:\Program Files\Dassault Systemes\SOLIDWORKS 3DEXPERIENCE R2026x\SOLIDWORKS\api\redist')">C:\Program Files\Dassault Systemes\SOLIDWORKS 3DEXPERIENCE R2026x\SOLIDWORKS\api\redist</SolidWorksApiPath>
+    <SolidWorksApiPath Condition="'$(SolidWorksApiPath)' == ''">C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist</SolidWorksApiPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lets us compile net48 with the dotnet SDK on machines without the .NET Framework targeting pack. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    SOLIDWORKS interop assemblies, referenced from the local SOLIDWORKS install.
+
+    EmbedInteropTypes=true is REQUIRED: the SOLIDWORKS interop assemblies are NOT installed in
+    the GAC, and when SOLIDWORKS loads a COM add-in via codebase the CLR resolves the add-in's
+    dependencies from the GAC / SOLIDWORKS app-base — never from the add-in's own bin folder. If
+    these were external references, ISwAddin (in swpublished) would fail to load, the type would
+    fail before ConnectToSW runs, and SOLIDWORKS would silently un-check the add-in. Embedding the
+    interop types into the add-in DLL removes that runtime dependency entirely (and is the standard
+    practice for SOLIDWORKS add-ins). Private=false since nothing needs to be copied to output.
+  -->
+  <ItemGroup>
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>$(SolidWorksApiPath)\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>$(SolidWorksApiPath)\SolidWorks.Interop.swconst.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swpublished">
+      <HintPath>$(SolidWorksApiPath)\SolidWorks.Interop.swpublished.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swcommands">
+      <HintPath>$(SolidWorksApiPath)\SolidWorks.Interop.swcommands.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WebSocket + serialization live in framework assemblies auto-referenced by the SDK. -->
+    <Reference Include="System.Net.Http" />
+    <!-- Icon sprite generation (IconFactory) and the settings dialog. -->
+    <Reference Include="System.Drawing" />
+    <!-- Runtime binder for the `dynamic` late-bound COM calls into the SOLIDWORKS API. Required
+         once the interop types are embedded (EmbedInteropTypes=true), which routes those call
+         sites through Microsoft.CSharp instead of early-bound interop references. -->
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+</Project>
