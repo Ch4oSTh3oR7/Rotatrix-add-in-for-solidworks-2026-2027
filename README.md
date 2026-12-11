@@ -20,12 +20,12 @@ SOLIDWORKS 2025. The 0.3.0 release changes packaging/installers, not navigation.
 Optional explicit API folder: INSTALL-ADMIN.cmd -ApiPath "X:\Programs\SOLIDWORKS\SOLIDWORKS\api\redist"
 (from an elevated command prompt, or paste the folder when asked).
 If Windows blocks a downloaded script on a personal PC, review the source and
-unblock the ZIP in Properties before extracting. Do not circumvent company policy.
+unblock the ZIP in Properties before extracting.
 
-## Company PC (experimental, no admin)
-Use only if approved by IT. The normal SOLIDWORKS discovery entry requires HKLM;
+## Non-Admin PC (experimental, no admin)
+The normal SOLIDWORKS discovery entry requires HKLM;
 the per-user script cannot guarantee loading on an unprovisioned machine.
-- Build on your home PC using INSTALL-ADMIN.cmd. Copy the complete extracted
+- Build on your home PC (with admin) using INSTALL-ADMIN.cmd. Copy the complete extracted
   release including payload/OpenAxis.SolidWorks.dll (same version) using an
   approved transfer method. This avoids needing the .NET SDK on the company PC.
 - Close SOLIDWORKS. Double-click INSTALL-PER-USER.cmd normally, not as admin.
